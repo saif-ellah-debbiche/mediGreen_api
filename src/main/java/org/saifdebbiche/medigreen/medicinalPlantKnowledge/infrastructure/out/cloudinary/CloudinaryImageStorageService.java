@@ -2,7 +2,7 @@ package org.saifdebbiche.medigreen.medicinalPlantKnowledge.infrastructure.out.cl
 
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
-import org.saifdebbiche.medigreen.medicinalPlantKnowledge.application.ImageStorageService;
+import org.saifdebbiche.medigreen.medicinalPlantKnowledge.application.port.ImageStorageService;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -24,7 +24,7 @@ public class CloudinaryImageStorageService implements ImageStorageService {
 
             Map<String, Object> options = Map.of(
                     "use_filename", true,
-                    "unique_filename", false,
+                    "unique_filename", true,
                     "overwrite", true
             );
 

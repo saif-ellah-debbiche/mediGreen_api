@@ -15,10 +15,25 @@ public class Disease {
     private  DiseaseId diseaseId;
     private DiseaseName diseaseName;
 
-    private String SymptomDescription;
+    private String description;
+    private List<String>  symptoms;
+    private List<String> complications;
+    private List<String> preventions;
     private List<Remedy.RemedyId> remedies;
 
-    public record DiseaseName(String ScientificName){
+    public Disease(DiseaseName diseaseName,
+                   String symptomDescription,
+                   List<String> symptoms,
+                   List<String> complications,
+                   List<String> preventions){
+        this.diseaseName = diseaseName;
+        this.description = symptomDescription;
+        this.symptoms=symptoms;
+        this.complications=complications;
+        this.preventions=preventions;
+    }
+
+    public record DiseaseName(String diseaseName){
     }
 
     public record DiseaseId(UUID diseaseId){
