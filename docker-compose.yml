@@ -1,16 +1,16 @@
-version: '3.8'
-
-services:
-  postgres:
-    image: ankane/pgvector
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    container_name: postgres-db
-    environment:
-      POSTGRES_DB: plantsdb
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
-volumes:
-  pgdata:
+# Stage 1: build the jar
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /app
+  # Copy pom first — Docker caches this layer, faster rebuilds
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+COPY src ./src
+RUN mvn clean package -DskipTests
+  
+  # Stage 2: run the jar
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+ENV SPRING_PROFILES_ACTIVE=prod
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
